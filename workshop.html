@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<!-- Every web page must start with this line -->
+<html lang="en">
+
+<!-- HEAD: invisible settings for the browser -->
+<head>
+  <!-- Lets the browser read all characters -->
+  <meta charset="UTF-8">
+
+  <!-- ✏️ This appears on the browser tab -->
+  <title>My First Website</title>
+
+  <!-- STYLE: makes text bigger so it's easy to read -->
+  <style>
+
+    /* Applies to the whole page */
+    body {
+      /* The font used everywhere */
+      font-family: Arial, sans-serif;
+      /* Remove default white space around the edges */
+      margin: 0;
+      padding: 0;
+    }
+    /* Make all headings bigger */
+    h1 { font-size: 36px; }
+    h2 { font-size: 24px; }
+    /* Make all paragraph text bigger */
+    p  { font-size: 18px; line-height: 1.8; }
+    /* Make all list items bigger */
+    li { font-size: 18px; line-height: 2.2; }
+    /* Make all link text bigger and bold */
+    a  { font-size: 18px; font-weight: bold; }
+    /* Make the photo round like a circle */
+    img {
+      width: 160px;         /* photo size */
+      border-radius: 8px;    /* slightly rounded corners */
+      border: 3px solid white;  /* white ring around it */
+    }
+    /* Style the clickable button */
+    button {
+      font-size: 18px;
+      padding: 12px 30px;   /* space inside the button */
+      border: none;          /* remove default border */
+      border-radius: 8px;   /* slightly rounded corners */
+      cursor: pointer;      /* hand cursor on hover */
+      margin-top: 10px;
+    }
+    /* This is where JS will write the message */
+    #message {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 14px;
+    }
+
+  </style>
+</head>
+
+<!-- BODY: everything the user sees on the page -->
+<body>
+
+  <!-- ── DIV 1: TOP BAR ──────────────────
+       background-color: navy (dark blue)
+       ✏️ Try: black  darkgreen  darkred       -->
+  <div style="background-color: navy; color: white; padding: 20px 40px;">
+    <!-- ✏️ Change "My Website" to your site name -->
+    <h1>🌐 My Website</h1>
+  </div>
+
+
+  <!-- ── DIV 2: HERO — NAME & PHOTO ──────────
+       background-color: steelblue (medium blue)
+       ✏️ Try: teal  purple  crimson  darkgreen  -->
+  <div style="background-color: steelblue; color: white; padding: 50px 40px; text-align: center;">
+    <!-- ✏️ Change "Alex" to YOUR name -->
+    <h1>Hi, I'm Alex! 👋</h1>
+    <!-- ✏️ Change this description -->
+    <p>Student at Hostos · Learning Web Dev!</p>
+    <!-- ✏️ Replace the src URL with your photo URL -->
+    <img src="https://picsum.photos/200/200?grayscale" alt="Profile photo">
+  </div>
+
+
+  <!-- ── DIV 3: ABOUT ME ──────────────────
+       background-color: lightblue
+       ✏️ Try: lightyellow  lavender  lightgreen  -->
+  <div style="background-color: lightblue; color: black; padding: 40px;">
+    <h2>About Me 🙋</h2>
+    <!-- ✏️ Write 2-3 sentences about yourself -->
+    <p>My name is Alex. I love technology and music.<br>
+       I am learning HTML, CSS, and JavaScript!</p>
+  </div>
+
+
+  <!-- ── DIV 4: HOBBIES ───────────────────
+       background-color: white
+       ✏️ Try: lightyellow  lavender  mintcream   -->
+  <div style="background-color: white; color: black; padding: 40px;">
+    <h2>My Hobbies 🎯</h2>
+    <!-- ul = unordered list (bullet points) -->
+    <!-- ✏️ Change these to YOUR hobbies -->
+    <ul>
+      <li>📸 Photography</li>   <!-- li = one list item -->
+      <li>🎵 Listening to music</li>
+      <li>🌍 Traveling</li>
+      <li>💻 Learning to code</li>
+    </ul>
+  </div>
+
+
+  <!-- ── DIV 5: LINKS ─────────────────────
+       background-color: lightyellow
+       ✏️ Try: lemonchiffon  lightcyan  honeydew   -->
+  <div style="background-color: lightyellow; color: black; padding: 40px;">
+    <h2>My Links 🔗</h2>
+
+    <!-- INTERNAL link: goes to another page in YOUR folder -->
+    <p><a href="about.html" style="color: navy;">📄 My About Page</a></p>
+
+    <!-- EXTERNAL link: target="_blank" opens a new tab -->
+    <p><a href="https://github.com" target="_blank" style="color: navy;">💻 My GitHub</a></p>
+
+    <!-- Another external link to Hostos website -->
+    <p><a href="https://hostos.cuny.edu" target="_blank" style="color: navy;">🎓 Hostos College</a></p>
+  </div>
+
+
+  <!-- ── DIV 6: JAVASCRIPT BUTTON ───────────
+       background-color: orange
+       ✏️ Try: coral  gold  salmon  tomato       -->
+  <div style="background-color: orange; color: black; padding: 40px;">
+    <h2>Say Hello! ⚡</h2>
+    <p>Click the button — this is JavaScript!</p>
+    <!-- onclick="greet()" runs the JS function below -->
+    <button style="background-color: tomato; color: white;"
+            onclick="greet()">
+      Click Me! 👋
+    </button>
+    <!-- This paragraph starts empty -->
+    <!-- JavaScript will put text here when clicked -->
+    <p id="message" style="color: navy;"></p>
+  </div>
+
+
+  <!-- ── DIV 7: FOOTER ─────────────────────
+       background-color: navy (same as top bar)
+       ✏️ Try: darkgreen  darkred  black         -->
+  <div style="background-color: navy; color: white; padding: 20px; text-align: center;">
+    <!-- ✏️ Change "Alex" to your name -->
+    <p>Made with ❤️ by Alex  ·  Hostos CS Club 2026</p>
+  </div>
+
+
+  <!-- ── JAVASCRIPT ────────────────────────────
+       Always put script just before </body>  -->
+  <script>
+    // This function runs when the button is clicked
+    function greet() {
+      // Find the <p> with id="message"
+      // and put text inside it
+      document.getElementById("message").textContent
+        = "Hello! You just ran JavaScript! 🎉";
+    }
+  </script>
+
+</body>
+</html>Student at Hostos · Learning Web Dev!
